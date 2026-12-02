@@ -1,0 +1,23 @@
+# Antigravity workspace rules & local metadata
+.antigravity/
+.venv/
+.env
+.
+
+# Environment variables & secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+frontend/.next/
+.DS_Storemple
