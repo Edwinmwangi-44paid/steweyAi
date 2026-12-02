@@ -1,0 +1,58 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: agentic_ops_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ops_admin
+      POSTGRES_PASSWORD: ops_secret_password
+      POSTGRES_DB: agentic_ops
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ops_admin -d agentic_ops"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: agentic_ops_phoenix
+    restart: unless-stopped
+    ports:
+      - "6006:6006"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: agentic_ops_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ops_admin:ops_secret_password@db:5432/agentic_ops
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      phoenix:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: agentic_ops_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgvector_data:
