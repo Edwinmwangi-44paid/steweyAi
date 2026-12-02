@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+pgvector
+langgraph
+langgraph-checkpoint-postgres
+langchain-google-genai
+langchain-core
+langchain-text-splitters
+psycopg[binary,pool]
+openinference-instrumentation-langchain
+arize-phoenix-otel
+pydantic-settings
+python-dotenv
+pytest
