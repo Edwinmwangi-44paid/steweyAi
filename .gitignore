@@ -2,7 +2,7 @@
 .antigravity/
 .venv/
 .env
-.
+
 
 # Environment variables & secrets (keep .env.example)
 .env

@@ -293,4 +293,4 @@ async def get_demo_scenarios() -> list[DemoScenarioItem]:
                 prompt=f"Please help me with a refund for transaction {txn.id} ({txn.currency} {float(txn.amount):,.2f} at {txn.merchant_name}).",
             )
         )
-    return scenarios
+    return scenarios #return the expected output
