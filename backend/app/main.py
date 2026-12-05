@@ -84,6 +84,12 @@ async def _upsert_hitl_ticket(thread_id: str, state_values: dict) -> None:
         await session.commit()
 
 
+@app.get("/api/health")
+async def health_check() -> dict:
+    """Return API health status."""
+    return {"status": "ok", "service": "stewey-ops-backend"}
+
+
 @app.post("/api/chat/stream")
 async def chat_stream(req: ChatStreamRequest) -> StreamingResponse:
     """Stream real-time LangGraph node updates, HITL pauses, and final responses via SSE."""

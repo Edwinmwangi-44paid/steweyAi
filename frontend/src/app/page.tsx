@@ -431,7 +431,7 @@ export default function HomePage() {
                     <button
                       key={s.transaction_id}
                       onClick={() => setInput(s.prompt)}
-                      className="text-xs px-3 py-1.5 rounded-full bg-white hover:bg-indigo-50 border border-zinc-200 hover:border-indigo-300 text-zinc-800 transition flex items-center gap-1.5 shadow-2xs"
+                      className="text-xs px-3 py-1.5 rounded-full bg-white hover:bg-indigo-50 border border-zinc-200 hover:border-indigo-300 text-zinc-800 transition flex items-center gap-1.5 shadow-sm"
                       title={s.description}
                     >
                       <span className="font-medium">{s.label}</span>
